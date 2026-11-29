@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AyurWell | AI Yoga & Nutrition System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <h1>AyurWell</h1>
+      <p>AI-powered Yoga and Nutrition Wellness Companion</p>
+    </header>
+
+    <section id="authView" class="card view active">
+      <div class="tab-row">
+        <button id="showLoginBtn" class="tab active">Login</button>
+        <button id="showRegisterBtn" class="tab">Register</button>
+      </div>
+
+      <form id="loginForm" class="form-panel active">
+        <h2>Welcome back</h2>
+        <label>Email
+          <input type="email" id="loginEmail" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" required />
+        </label>
+        <button type="submit" class="btn primary">Login</button>
+      </form>
+
+      <form id="registerForm" class="form-panel">
+        <h2>Create your AyurWell account</h2>
+        <label>Full Name
+          <input type="text" id="regName" required />
+        </label>
+        <label>Email
+          <input type="email" id="regEmail" required />
+        </label>
+        <label>Password
+          <input type="password" id="regPassword" minlength="6" required />
+        </label>
+        <label>Age
+          <input type="number" id="regAge" min="10" max="100" required />
+        </label>
+        <label>Gender
+          <select id="regGender" required>
+            <option value="">Select</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Non-binary</option>
+            <option>Prefer not to say</option>
+          </select>
+        </label>
+        <button type="submit" class="btn primary">Register</button>
+      </form>
+    </section>
+
+    <section id="homeView" class="card view">
+      <div class="row-between">
+        <div>
+          <h2 id="welcomeTitle">Hello</h2>
+          <p>Your personalized AI Yoga and Nutrition system</p>
+        </div>
+        <button id="logoutBtn" class="btn ghost">Logout</button>
+      </div>
+
+      <article class="info-block">
+        <h3>What AyurWell Does</h3>
+        <ul>
+          <li>Analyzes your lifestyle and symptom patterns</li>
+          <li>Predicts possible Dosha imbalance (Vata / Pitta / Kapha)</li>
+          <li>Generates personalized routines and wellness suggestions</li>
+        </ul>
+      </article>
+
+      <article class="info-block">
+        <h3>Domains</h3>
+        <div class="pill-grid">
+          <span>Artificial Intelligence</span>
+          <span>Healthcare Informatics</span>
+          <span>Predictive Analytics</span>
+          <span>Personalized Recommendation Systems</span>
+        </div>
+      </article>
+
+      <article class="info-block">
+        <h3>Health Conditions You Can Track</h3>
+        <div class="pill-grid">
+          <span>Diabetes</span>
+          <span>Hypertension</span>
+          <span>PCOS</span>
+          <span>Anxiety</span>
+          <span>Thyroid</span>
+          <span>Obesity</span>
+          <span>Back Pain</span>
+          <span>Arthritis</span>
+          <span>Asthma</span>
+          <span>Insomnia</span>
+          <span>Depression (Mild)</span>
+        </div>
+      </article>
+
+      <div class="home-actions">
+        <button id="startAssessmentBtn" class="btn primary large">Start Detailed Assessment</button>
+        <button id="startPostureBtn" class="btn secondary large">Open AI Posture Coach</button>
+      </div>
+    </section>
+
+    <section id="postureView" class="card view">
+      <h2>AI Yoga Posture Coach</h2>
+      <p class="muted">Use camera + MediaPipe pose estimation for real-time correction.</p>
+
+      <div class="pose-layout">
+        <div class="pose-stage">
+          <div class="pose-overlay">
+            <video id="postureVideo" autoplay playsinline muted></video>
+            <canvas id="postureCanvas"></canvas>
+          </div>
+
+          <div class="pose-controls">
+            <label>Target posture
+              <select id="targetPose">
+                <option value="raised_arms">Raised Arms (Urdhva Hastasana)</option>
+                <option value="mountain">Mountain Pose (Tadasana)</option>
+                <option value="warrior2">Warrior II</option>
+              </select>
+            </label>
+            <button id="startCameraBtn" class="btn primary">Start Camera</button>
+            <button id="stopCameraBtn" class="btn ghost">Stop Camera</button>
+          </div>
+        </div>
+
+        <aside class="pose-feedback">
+          <p id="poseStatus" class="muted">Camera is off.</p>
+          <p><strong>Posture score:</strong> <span id="poseScore">0</span>/100</p>
+          <ul id="poseCues" class="pose-cues">
+            <li>Start camera and stand fully visible.</li>
+          </ul>
+          <p class="muted">Typical cues: “Straighten your back”, “Raise your arm slightly”, “Relax shoulders”.</p>
+        </aside>
+      </div>
+
+      <div class="actions">
+        <button id="postureBackBtn" class="btn ghost">Back to Home</button>
+      </div>
+    </section>
+
+    <section id="questionnaireView" class="card view">
+      <h2>Detailed Wellness Questionnaire</h2>
+      <p class="muted">Answer carefully for better Dosha prediction and recommendations.</p>
+
+      <form id="questionnaireForm" class="question-grid">
+        <fieldset>
+          <legend>Medical Conditions (select all that apply)</legend>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="conditions" value="Diabetes" /> Diabetes</label>
+            <label><input type="checkbox" name="conditions" value="Hypertension" /> Hypertension</label>
+            <label><input type="checkbox" name="conditions" value="PCOS" /> PCOS</label>
+            <label><input type="checkbox" name="conditions" value="Anxiety" /> Anxiety</label>
+            <label><input type="checkbox" name="conditions" value="Thyroid" /> Thyroid</label>
+            <label><input type="checkbox" name="conditions" value="Obesity" /> Obesity</label>
+            <label><input type="checkbox" name="conditions" value="Back pain" /> Back pain</label>
+            <label><input type="checkbox" name="conditions" value="Arthritis" /> Arthritis</label>
+            <label><input type="checkbox" name="conditions" value="Asthma" /> Asthma</label>
+            <label><input type="checkbox" name="conditions" value="Insomnia" /> Insomnia</label>
+            <label><input type="checkbox" name="conditions" value="Depression (mild)" /> Depression (mild)</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Core Lifestyle</legend>
+          <label>Sleep time
+            <input type="time" id="sleepTime" required />
+          </label>
+          <label>Wake time
+            <input type="time" id="wakeTime" required />
+          </label>
+          <label>Food habit type
+            <select id="foodHabit" required>
+              <option value="">Select</option>
+              <option value="fresh_home">Mostly fresh home-cooked food</option>
+              <option value="mixed">Mixed (home + outside)</option>
+              <option value="processed">Mostly processed/packaged food</option>
+            </select>
+          </label>
+          <label>Meals skipped per week
+            <input type="number" id="skipMeals" min="0" max="21" required />
+          </label>
+          <label>Water intake (liters/day)
+            <input type="number" id="waterDaily" step="0.1" min="0.5" max="8" required />
+          </label>
+          <label>Caffeine cups/day
+            <input type="number" id="caffeine" min="0" max="12" required />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Stress, Activity, and Digestion</legend>
+          <label>Stress level (1-10)
+            <input type="range" id="stressLevel" min="1" max="10" value="5" />
+          </label>
+          <label>Daily activity level
+            <select id="activityLevel" required>
+              <option value="">Select</option>
+              <option value="low">Low (mostly sitting)</option>
+              <option value="moderate">Moderate (walking/light exercise)</option>
+              <option value="high">High (intense exercise/physical work)</option>
+            </select>
+          </label>
+          <label>Digestive pattern
+            <select id="digestion" required>
+              <option value="">Select</option>
+              <option value="irregular">Irregular bloating/constipation/gas</option>
+              <option value="strong_acidic">Strong hunger/acidity/heat</option>
+              <option value="slow_heavy">Slow digestion/heaviness</option>
+            </select>
+          </label>
+          <label>Bowel regularity
+            <select id="bowel" required>
+              <option value="">Select</option>
+              <option value="constipation">Often constipated/dry</option>
+              <option value="normal">Mostly regular</option>
+              <option value="loose">Loose stools/urgency</option>
+            </select>
+          </label>
+          <label>Sleep quality
+            <select id="sleepQuality" required>
+              <option value="">Select</option>
+              <option value="light_broken">Light/broken sleep</option>
+              <option value="normal">Normal sleep</option>
+              <option value="heavy_excess">Heavy/excess sleep</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Body and Mind Tendencies</legend>
+          <label>Body frame
+            <select id="bodyFrame" required>
+              <option value="">Select</option>
+              <option value="thin">Thin/light</option>
+              <option value="medium">Medium/athletic</option>
+              <option value="broad">Broad/heavy</option>
+            </select>
+          </label>
+          <label>Body temperature tendency
+            <select id="temperature" required>
+              <option value="">Select</option>
+              <option value="cold">Often cold</option>
+              <option value="hot">Often warm/hot</option>
+              <option value="balanced">Mostly balanced</option>
+            </select>
+          </label>
+          <label>Skin tendency
+            <select id="skin" required>
+              <option value="">Select</option>
+              <option value="dry">Dry/rough</option>
+              <option value="sensitive_red">Sensitive/red/oily</option>
+              <option value="moist_thick">Moist/thick/cool</option>
+            </select>
+          </label>
+          <label>Mind tendency
+            <select id="mind" required>
+              <option value="">Select</option>
+              <option value="anxious_fast">Fast/anxious/overthinking</option>
+              <option value="focused_intense">Focused/intense/irritable</option>
+              <option value="calm_slow">Calm/steady/slow</option>
+            </select>
+          </label>
+          <label>Energy across day
+            <select id="energy" required>
+              <option value="">Select</option>
+              <option value="variable">Variable spikes/crashes</option>
+              <option value="sharp">Strong but may burn out</option>
+              <option value="stable_slow">Stable but slow/heavy</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Detailed Diet and Daily Habits</legend>
+          <label>Appetite pattern
+            <select id="appetite" required>
+              <option value="">Select</option>
+              <option value="variable">Variable / unpredictable</option>
+              <option value="strong">Strong and frequent hunger</option>
+              <option value="low_slow">Low appetite / slow hunger</option>
+            </select>
+          </label>
+          <label>Craving tendency
+            <select id="cravings" required>
+              <option value="">Select</option>
+              <option value="salty_crunchy">Salty / crunchy</option>
+              <option value="spicy_sour">Spicy / sour</option>
+              <option value="sweet_cold">Sweet / cold / creamy</option>
+            </select>
+          </label>
+          <label>Meal timing consistency
+            <select id="mealTiming" required>
+              <option value="">Select</option>
+              <option value="irregular">Irregular times daily</option>
+              <option value="mostly_regular">Mostly regular</option>
+              <option value="very_regular">Very regular</option>
+            </select>
+          </label>
+          <label>Daily screen time (hours)
+            <input type="number" id="screenTime" min="0" max="18" step="0.5" required />
+          </label>
+          <label>Sunlight exposure per day
+            <select id="sunExposure" required>
+              <option value="">Select</option>
+              <option value="low">Low (&lt; 15 min)</option>
+              <option value="medium">Medium (15-45 min)</option>
+              <option value="high">High (&gt; 45 min)</option>
+            </select>
+          </label>
+          <label>Exercise minutes/day
+            <input type="number" id="exerciseMinutes" min="0" max="240" required />
+          </label>
+          <label>Smoking / alcohol pattern
+            <select id="substanceUse" required>
+              <option value="">Select</option>
+              <option value="none">None</option>
+              <option value="occasional">Occasional</option>
+              <option value="frequent">Frequent</option>
+            </select>
+          </label>
+          <label>For women: menstrual pattern
+            <select id="menstrualPattern" required>
+              <option value="">Select</option>
+              <option value="not_applicable">Not applicable</option>
+              <option value="regular">Regular cycle</option>
+              <option value="painful_irregular">Painful / irregular cycle</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Current Symptoms (select all that apply)</legend>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="symptoms" value="Dry skin/lips" /> Dry skin/lips</label>
+            <label><input type="checkbox" name="symptoms" value="Gas/bloating" /> Gas/bloating</label>
+            <label><input type="checkbox" name="symptoms" value="Acidity/heartburn" /> Acidity/heartburn</label>
+            <label><input type="checkbox" name="symptoms" value="Excess sweating/heat" /> Excess sweating/heat</label>
+            <label><input type="checkbox" name="symptoms" value="Water retention" /> Water retention</label>
+            <label><input type="checkbox" name="symptoms" value="Brain fog" /> Brain fog</label>
+            <label><input type="checkbox" name="symptoms" value="Joint stiffness" /> Joint stiffness</label>
+            <label><input type="checkbox" name="symptoms" value="Frequent headaches" /> Frequent headaches</label>
+            <label><input type="checkbox" name="symptoms" value="Sugar cravings" /> Sugar cravings</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Primary Goal</legend>
+          <label>Your main objective
+            <select id="goal" required>
+              <option value="">Select</option>
+              <option>Weight management</option>
+              <option>Stress and anxiety reduction</option>
+              <option>Hormonal balance</option>
+              <option>Better sleep</option>
+              <option>Improved digestion</option>
+              <option>Pain management</option>
+              <option>General wellness</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="backHomeBtn" class="btn ghost">Back</button>
+          <button type="submit" class="btn primary">Analyze My Profile</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultsView" class="card view">
+      <h2>Your AyurWell Analysis</h2>
+      <div id="resultSummary" class="summary"></div>
+      <div id="recommendationCards" class="recommend-grid"></div>
+
+      <div class="gemini-box">
+        <h3>Gemini AI Enhancement (Optional)</h3>
+        <p class="muted">Provide an API key in <code>app.js</code> to generate richer personalized insights.</p>
+        <button id="geminiBtn" class="btn secondary">Enhance with Gemini AI</button>
+        <pre id="geminiOutput" class="gemini-output"></pre>
+      </div>
+
+      <div class="actions">
+        <button id="retakeBtn" class="btn ghost">Retake Assessment</button>
+        <button id="homeBtn" class="btn primary">Go to Home</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
